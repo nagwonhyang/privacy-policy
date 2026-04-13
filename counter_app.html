@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로또 번호 추천기</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f6f8ff, #dfe9f3);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      background: white;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #222;
+      font-size: 28px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .numbers {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .ball {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .range-1-10 { background: #f59e0b; }
+    .range-11-20 { background: #3b82f6; }
+    .range-21-30 { background: #ef4444; }
+    .range-31-40 { background: #6b7280; }
+    .range-41-45 { background: #22c55e; }
+
+    .info {
+      margin-top: 20px;
+      color: #888;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>로또 번호 추천기</h1>
+    <p>버튼을 누르면 1~45 사이의 중복 없는 번호 6개를 추천합니다.</p>
+
+    <button onclick="generateLotto()">번호 추천받기</button>
+
+    <div class="numbers" id="numbers"></div>
+    <div class="info" id="info">아직 번호가 생성되지 않았습니다.</div>
+  </div>
+
+  <script>
+    function getBallClass(number) {
+      if (number <= 10) return "range-1-10";
+      if (number <= 20) return "range-11-20";
+      if (number <= 30) return "range-21-30";
+      if (number <= 40) return "range-31-40";
+      return "range-41-45";
+    }
+
+    function generateLotto() {
+      const numbers = [];
+
+      while (numbers.length < 6) {
+        const randomNum = Math.floor(Math.random() * 45) + 1;
+        if (!numbers.includes(randomNum)) {
+          numbers.push(randomNum);
+        }
+      }
+
+      numbers.sort((a, b) => a - b);
+
+      const numbersDiv = document.getElementById("numbers");
+      const infoDiv = document.getElementById("info");
+
+      numbersDiv.innerHTML = "";
+
+      numbers.forEach(num => {
+        const ball = document.createElement("div");
+        ball.className = `ball ${getBallClass(num)}`;
+        ball.textContent = num;
+        numbersDiv.appendChild(ball);
+      });
+
+      const now = new Date();
+      infoDiv.textContent = `생성 시간: ${now.toLocaleString("ko-KR")}`;
+    }
+  </script>
+</body>
+</html>
